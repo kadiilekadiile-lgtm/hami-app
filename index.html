@@ -358,16 +358,30 @@ function checkout(){
 
  message+="\nWadarta: $"+total;
 
- const url="https://wa.me/"+
-  WHATSAPP_NUMBER+
-  "?text="+encodeURIComponent(message);
 
- window.open(url,"_blank");
+const choice = prompt(
+  "Dooro dalka:\n1. Ethiopia 🇪🇹\n2. Somaliland"
+);
+
+if (choice === null) return;
+
+let number;
+
+if (choice === "1") {
+  number = "251915158189";
+} else if (choice === "2") {
+  number = "252634621300";
+} else {
+  alert("Fadlan dooro 1 ama 2");
+  return;
 }
 
+const url = "https://wa.me/" + number +
+  "?text=" + encodeURIComponent(message);
+
+window.open(url, "_blank");
+ }
+ 
 loadSupabase();
 showCart();
 
-</script>
-</body>
-</html>
