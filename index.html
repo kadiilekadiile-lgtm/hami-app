@@ -177,7 +177,12 @@ const SUPABASE_KEY= "sb_publishable_aaUuoXjA5fewuwyMN69aXw_X8FepHMJ";
 
 // 2. WHATSAPP NUMBER
 // Ku beddel lambarkaaga WhatsApp.
-const WHATSAPP_NUMBER = "252XXXXXXXXX";
+
+const WHATSAPP_NUMBERS = {
+  Ethiopia: "251915158189",
+  Somaliland: "252634621300"
+};
+
 
 // 3. SAMPLE PRODUCTS
 let products = [
@@ -339,10 +344,10 @@ function checkout(){
   return;
  }
 
- if(WHATSAPP_NUMBER.includes("X")){
-  alert("Fadlan geli lambarkaaga WhatsApp gudaha code-ka.");
-  return;
- }
+ 
+  
+  
+ 
 
  let message="Salaan HAMI MARKETPLACE!\n\nWaxaan rabaa inaan dalbado:\n";
 
