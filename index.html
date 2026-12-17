@@ -210,13 +210,16 @@ async function loadSupabase(){
    if(error) throw error;
 
    if(data && data.length){
-    products = data.map(p=>({
-     id:p.id,
-     name:p.name,
-     price:Number(p.price),
-     image:p.image_url ||
-      "https://placehold.co/400x300?text=Product"
-    }));
+    
+
+products = data.map(p => ({
+  id: p.id,
+  name: p.name,
+  price: Number(p.price),
+  image_url: p.image_url || "https://placehold.co/400x300?text=Product"
+}));
+
+    
    }
   }
  }catch(error){
