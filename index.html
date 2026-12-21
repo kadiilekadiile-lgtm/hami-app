@@ -1,360 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="so">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAMI MARKETPLACE</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f6f8;
- color:#222;
-}
-header{
- background:#075e45;
- color:white;
- padding:20px;
- text-align:center;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-nav{
- background:white;
- padding:14px;
- display:flex;
- justify-content:space-around;
- box-shadow:0 2px 5px #ddd;
-}
-nav a{
- text-decoration:none;
- color:#075e45;
- font-weight:bold;
-}
-.hero{
- background:linear-gradient(120deg,#075e45,#10a36d);
- color:white;
- padding:45px 20px;
- text-align:center;
-}
-.hero h2{font-size:28px}
-.search{
- padding:20px;
- text-align:center;
-}
-.search input{
- width:95%;
- max-width:500px;
- padding:14px;
- border:1px solid #ddd;
- border-radius:10px;
- font-size:16px;
-}
-.products{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
- padding:15px;
-}
-.card{
- background:white;
- border-radius:12px;
- padding:12px;
- box-shadow:0 2px 8px #ddd;
-}
-.card img{
- width:100%;
- height:145px;
- object-fit:cover;
- border-radius:9px;
-}
-.card h3{font-size:16px}
-.price{
- color:#078653;
- font-weight:bold;
-}
-button{
- background:#078653;
- color:white;
- border:0;
- padding:11px;
- border-radius:8px;
- cursor:pointer;
- font-weight:bold;
-}
-.card button{width:100%}
-.cart{
- background:white;
- margin:15px;
- padding:20px;
- border-radius:12px;
-}
-.cart-item{
- display:flex;
- justify-content:space-between;
- gap:8px;
- padding:9px 0;
- border-bottom:1px solid #eee;
-}
-.whatsapp{
- background:#20b95a;
- width:100%;
- margin-top:15px;
- font-size:16px;
-}
-footer{
- background:#075e45;
- color:white;
- text-align:center;
- padding:25px;
- margin-top:25px;
-}
-@media(min-width:700px){
- .products{grid-template-columns:repeat(4,1fr)}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e45">
+  <title>HAMI MARKETPLACE</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #222; }
+    header, footer { background: #075e45; color: #fff; text-align: center; padding: 20px; }
+    header h1 { margin: 0; font-size: 27px; }
+    header p { margin: 8px 0 0; }
+    nav { display: flex; justify-content: space-around; gap: 12px; padding: 14px; background: #fff; box-shadow: 0 2px 5px #ddd; }
+    nav a { color: #075e45; text-decoration: none; font-weight: bold; }
+    .hero { padding: 42px 18px; text-align: center; color: #fff; background: linear-gradient(120deg, #075e45, #10a36d); }
+    .hero h2 { font-size: 28px; margin: 0 0 10px; }
+    .search { padding: 18px; text-align: center; }
+    .search input { width: 95%; max-width: 520px; padding: 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
+    .section-title { text-align: center; margin: 12px 0; }
+    .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 15px; }
+    .card, .cart { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 2px 8px #ddd; }
+    .card img { width: 100%; height: 145px; object-fit: cover; border-radius: 9px; background: #eee; }
+    .card h3 { font-size: 16px; margin: 10px 0 6px; overflow-wrap: anywhere; }
+    .description { color: #555; font-size: 13px; line-height: 1.4; }
+    .price { color: #078653; font-weight: bold; }
+    button { background: #078653; color: #fff; border: 0; padding: 11px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    .card button { width: 100%; }
+    .cart { margin: 15px; padding: 20px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid #eee; }
+    .cart-item button { padding: 6px 10px; background: #b42318; }
+    .whatsapp { background: #20b95a; width: 100%; margin-top: 15px; font-size: 16px; }
+    .status { margin: 10px 15px; padding: 12px; text-align: center; color: #555; }
+    footer { margin-top: 25px; }
+    @media (min-width: 700px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  </style>
 </head>
-
 <body>
-
-<header>
-<h1>🛍️ HAMI MARKETPLACE</h1>
-<p>Ku soo dhawoow suuqa HAMI</p>
-</header>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Alaabaha</a>
-<a href="#cart">Cart 🛒</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>HAMI MARKETPLACE</h2>
-<p>Wax kasta oo aad u baahan tahay halkaan ka hel!</p>
-<button onclick="document.getElementById('products').scrollIntoView()">
-Hadda wax iibso
-</button>
-</section>
-
-<div class="search">
-<input type="text" id="search"
-placeholder="🔍 Raadi alaabta..."
-oninput="showProducts()">
-</div>
-
-<h2 style="text-align:center" id="products">
-Alaabahayaga
-</h2>
-
-<div class="products" id="productList"></div>
-
-<section class="cart" id="cart">
-<h2>🛒 Dambiishaada</h2>
-<div id="cartItems">Weli waxba kuma jiraan.</div>
-<h3 id="total">Wadarta: $0</h3>
-<button class="whatsapp" onclick="checkout()">
-📲 Dalbo WhatsApp
-</button>
-</section>
-
-<footer>
-<h3>HAMI MARKETPLACE</h3>
-<p>Wajaale - Jigjiga</p>
-<p>Furan 24 saacadood</p>
-<p>© 2026 HAMI</p>
-</footer>
-
-<script>
-
-// 1. SUPABASE SETTINGS
-const SUPABASE_URL= "https://cdecorqqznrdwkwtqnmq.supabase.co";
-const SUPABASE_KEY= "sb_publishable_jxHr9JTvk6yzu1rLy-FHpg_ZrBmaiX1
-
-// 2. WHATSAPP NUMBER
-// Ku beddel lambarkaaga WhatsApp.
-
-const WHATSAPP_NUMBERS = {
-  Ethiopia: "251915158189",
-  Somaliland: "252634621300"
-};
-
-
-// 3. SAMPLE PRODUCTS
-
-let products = [];
-
-let cart = [];
-
-// 4. CONNECT SUPABASE
-async function loadSupabase(){
-
- try{
-  if(
-   SUPABASE_URL.startsWith("https://") &&
-   SUPABASE_KEY !== "GELI_SUPABASE_ANON_KEY"
-  ){
-   const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-   );
-
-   const {data,error} = await db
-    .from("products")
-    .select("*");
-
-   if(error) throw error;
-
-   if(data && data.length){
-    
-
-products = data.map(p => ({
-  id: p.id,
-  name: p.name,
-  price: Number(p.price),
-  image_url: p.image_url || "https://placehold.co/400x300?text=Product"
-description: p.description || ""
-}));
-
-    
-   }
-  }
- }catch(error){
-  alert("Supabase: " + error.message);
- }
-
- showProducts();
-}
-
-// 5. SHOW PRODUCTS
-function showProducts(){
-
- const search = document
-  .getElementById("search")
-  .value.toLowerCase();
-
- const list = document.getElementById("productList");
-
- const filtered = products.filter(p=>
-  p.name.toLowerCase().includes(search)
- );
-
- list.innerHTML = filtered.map(p=>`
-  <div class="card">
-   <img src="${p.image_url}" alt="${p.name}">
-   <h3>${p.name}</h3>
-   <p class="price">$${p.price}</p>
-   <button onclick="addToCart(${p.id})">
-    Ku dar Cart
-   </button>
+  <header>
+    <h1>🛍️ HAMI MARKETPLACE</h1>
+    <p>Ku soo dhawoow suuqa HAMI</p>
+  </header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Alaabaha</a>
+    <a href="#cart">Cart 🛒</a>
+  </nav>
+  <section class="hero" id="home">
+    <h2>HAMI MARKETPLACE</h2>
+    <p>Wax kasta oo aad u baahan tahay halkaan ka hel!</p>
+    <button id="shopNow" type="button">Hadda wax iibso</button>
+  </section>
+  <div class="search">
+    <input type="search" id="search" placeholder="🔍 Raadi alaabta..." aria-label="Raadi alaabta">
   </div>
- `).join("") || "<p>Alaab lama helin.</p>";
-}
+  <h2 class="section-title" id="products">Alaabahayaga</h2>
+  <p class="status" id="productStatus" role="status">Alaabta waa la soo rarayaa...</p>
+  <div class="products" id="productList"></div>
+  <section class="cart" id="cart">
+    <h2>🛒 Dambiishaada</h2>
+    <div id="cartItems">Weli waxba kuma jiraan.</div>
+    <h3 id="total">Wadarta: $0.00</h3>
+    <button class="whatsapp" id="checkoutButton" type="button">📲 Dalbo WhatsApp</button>
+  </section>
+  <footer>
+    <h3>HAMI MARKETPLACE</h3>
+    <p>Wajaale - Jigjiga</p>
+    <p>Furan 24 saacadood</p>
+    <p>© 2026 HAMI</p>
+  </footer>
 
-// 6. ADD TO CART
-function addToCart(id){
+  <script>
+    'use strict';
 
- const product = products.find(p=>p.id===id);
+    // Ku qor halkan Project URL-ka iyo Publishable (anon) key-ga Supabase.
+    const SUPABASE_URL = 'https://cdecorqqznrdwkwtqnmq.supabase.co';
+    const SUPABASE_KEY = 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
 
- const existing = cart.find(p=>p.id===id);
+    const WHATSAPP_NUMBERS = {
+      Ethiopia: '251915158189',
+      Somaliland: '252634621300'
+    };
 
- if(existing){
-  existing.quantity++;
- }else{
-  cart.push({...product,quantity:1});
- }
+    let products = [];
+    let cart = [];
 
- showCart();
-}
+    const productList = document.getElementById('productList');
+    const productStatus = document.getElementById('productStatus');
+    const searchInput = document.getElementById('search');
 
-// 7. SHOW CART
-function showCart(){
+    function makeText(tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value == null ? '' : String(value);
+      return element;
+    }
 
- const box = document.getElementById("cartItems");
+    function renderProducts() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const filtered = products.filter((product) =>
+        product.name.toLocaleLowerCase().includes(query) ||
+        product.description.toLocaleLowerCase().includes(query)
+      );
 
- if(cart.length===0){
-  box.innerHTML="Weli waxba kuma jiraan.";
- }else{
-  box.innerHTML=cart.map(p=>`
-   <div class="cart-item">
-    <span>${p.name} x ${p.quantity}</span>
-    <span>
-     $${p.price*p.quantity}
-     <button onclick="removeItem(${p.id})">X</button>
-    </span>
-   </div>
-  `).join("");
- }
+      productList.replaceChildren();
+      if (!filtered.length) {
+        productStatus.textContent = products.length
+          ? 'Alaabta raadintaas lama helin.'
+          : 'Weli alaab lagama helin Supabase. Hubi xogta products iyo RLS policy-ga.';
+        return;
+      }
 
- const total = cart.reduce(
-  (sum,p)=>sum+p.price*p.quantity,0
- );
+      productStatus.textContent = `${filtered.length} alaabood ayaa la helay.`;
+      filtered.forEach((product) => {
+        const card = makeText('article', 'card', '');
+        const image = document.createElement('img');
+        image.src = product.image_url || 'https://placehold.co/400x300?text=HAMI+Market';
+        image.alt = product.name;
+        image.loading = 'lazy';
+        image.onerror = () => { image.src = 'https://placehold.co/400x300?text=HAMI+Market'; };
+        card.append(image);
+        card.append(makeText('h3', '', product.name));
+        if (product.description) card.append(makeText('p', 'description', product.description));
+        card.append(makeText('p', 'price', `$${product.price.toFixed(2)}`));
+        const addButton = makeText('button', '', 'Ku dar Cart');
+        addButton.type = 'button';
+        addButton.addEventListener('click', () => addToCart(product.id));
+        card.append(addButton);
+        productList.append(card);
+      });
+    }
 
- document.getElementById("total").innerText=
-  "Wadarta: $"+total;
-}
+    async function loadSupabase() {
+      productStatus.textContent = 'Alaabta waa la soo rarayaa...';
+      if (!window.supabase || !window.supabase.createClient) {
+        productStatus.textContent = 'Supabase library ma soo degin. Fadlan dib u fur bogga.';
+        return;
+      }
+      if (!SUPABASE_KEY || SUPABASE_KEY === 'PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE') {
+        productStatus.textContent = 'Ku dar Supabase Publishable Key-ga qaybta settings-ka koodhka.';
+        return;
+      }
 
-// 8. REMOVE ITEM
-function removeItem(id){
- cart=cart.filter(p=>p.id!==id);
- showCart();
-}
+      try {
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data, error } = await db
+          .from('products')
+          .select('id, name, price, image_url, description');
+        if (error) throw error;
 
-// 9. WHATSAPP ORDER
-function checkout(){
+        products = (data || []).map((row) => ({
+          id: row.id,
+          name: String(row.name || 'Alaab aan magac lahayn'),
+          price: Number(row.price) || 0,
+          image_url: row.image_url || '',
+          description: row.description || ''
+        }));
+        renderProducts();
+      } catch (error) {
+        console.error('Supabase error:', error);
+        productStatus.textContent = `Alaabta lama soo rari karin: ${error.message || 'Hubi Supabase settings-ka.'}`;
+      }
+    }
 
- if(cart.length===0){
-  alert("Fadlan marka hore alaab ku dar Cart-ka.");
-  return;
- }
+    function addToCart(id) {
+      const product = products.find((item) => String(item.id) === String(id));
+      if (!product) return;
+      const existing = cart.find((item) => String(item.id) === String(id));
+      if (existing) existing.quantity += 1;
+      else cart.push({ ...product, quantity: 1 });
+      renderCart();
+    }
 
- 
-  
-  
- 
+    function removeFromCart(id) {
+      cart = cart.filter((item) => String(item.id) !== String(id));
+      renderCart();
+    }
 
- let message="Salaan HAMI MARKETPLACE!\n\nWaxaan rabaa inaan dalbado:\n";
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      box.replaceChildren();
+      if (!cart.length) box.append(makeText('p', '', 'Weli waxba kuma jiraan.'));
 
- cart.forEach(p=>{
-  message+=p.name+
-   " x "+p.quantity+
-   " = $"+(p.price*p.quantity)+"\n";
- });
+      cart.forEach((item) => {
+        const row = makeText('div', 'cart-item', '');
+        row.append(makeText('span', '', `${item.name} × ${item.quantity} — $${(item.price * item.quantity).toFixed(2)}`));
+        const removeButton = makeText('button', '', 'Ka saar');
+        removeButton.type = 'button';
+        removeButton.addEventListener('click', () => removeFromCart(item.id));
+        row.append(removeButton);
+        box.append(row);
+      });
 
- const total=cart.reduce(
-  (sum,p)=>sum+p.price*p.quantity,0
- );
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById('total').textContent = `Wadarta: $${total.toFixed(2)}`;
+    }
 
- message+="\nWadarta: $"+total;
+    function checkout() {
+      if (!cart.length) {
+        alert('Fadlan marka hore alaab ku dar Cart-ka.');
+        return;
+      }
+      const choice = prompt('Dooro dalka:\n1. Ethiopia 🇪🇹\n2. Somaliland');
+      if (choice === null) return;
+      const number = choice.trim() === '1' ? WHATSAPP_NUMBERS.Ethiopia
+        : choice.trim() === '2' ? WHATSAPP_NUMBERS.Somaliland : '';
+      if (!number) {
+        alert('Fadlan dooro 1 ama 2.');
+        return;
+      }
+      const lines = cart.map((item) => `${item.name} × ${item.quantity} = $${(item.price * item.quantity).toFixed(2)}`);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const message = `Salaan HAMI MARKETPLACE!\n\nWaxaan rabaa inaan dalbado:\n${lines.join('\n')}\n\nWadarta: $${total.toFixed(2)}`;
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
 
+    searchInput.addEventListener('input', renderProducts);
+    document.getElementById('shopNow').addEventListener('click', () => {
+      document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('checkoutButton').addEventListener('click', checkout);
 
-const choice = prompt(
-  "Dooro dalka:\n1. Ethiopia 🇪🇹\n2. Somaliland"
-);
-
-if (choice === null) return;
-
-let number;
-
-if (choice === "1") {
-  number = "251915158189";
-} else if (choice === "2") {
-  number = "252634621300";
-} else {
-  alert("Fadlan dooro 1 ama 2");
-  return;
-}
-
-const url = "https://wa.me/" + number +
-  "?text=" + encodeURIComponent(message);
-
-window.open(url, "_blank");
- }
- 
-loadSupabase();
-showCart();
-
+    renderCart();
+    loadSupabase();
+  </script>
+</body>
+</html>
